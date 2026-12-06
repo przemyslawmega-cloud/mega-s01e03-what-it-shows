@@ -1,0 +1,54 @@
+---
+layout: runbook
+title: '#4471 · dates land on the wrong day'
+owner: support desk
+status: known
+reviewed: 2026-12-06
+signature: przemyslawmega-cloud
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+
+  const signature = 'przemyslawmega-cloud';
+</script>
+
+Since April, people have told us their bookings land on the wrong day: a month flipped. The
+4 October export for #4471 has 427 rows representing 412 unique report IDs; 15 IDs occur twice
+because the ticket export pages overlap.
+
+The reports do not describe one bug. The shared date parser reads month first, which flips dates
+for day-first locales. Separately, the booking-v3 form tells people to enter month first even
+though those tenants' locale uses day first; the form then interprets the entry the other way.
+These causes need separate engineering tickets and separate fixes.
+
+Track the shared parser as [issue #1](https://github.com/przemyslawmega-cloud/mega-s01e03-what-it-shows/issues/1)
+and the booking-v3 hint as [issue #2](https://github.com/przemyslawmega-cloud/mega-s01e03-what-it-shows/issues/2).
+
+<Callout>
+Ticket #4471 is marked known, but its reports span two causes. Keep the parser and booking-v3
+hint problems separate so each fix can be tracked and verified on its own.
+</Callout>
+
+## What the export shows
+
+<CauseTable ticket={4471} />
+
+Counts above are computed from unique report IDs and the tenant locale/form rules in
+`src/lib/kb/causes.ts`; intake tags are only guesses, not the cause assignment. The five reports
+noted as a one-day move remain filed with the parser cause.
+
+## Since April
+
+<QueueTimeline ticket={4471} />
+
+## Lessons
+
+- A large ticket can hide independent causes. Split by the behavior that needs fixing.
+- Deduplicate overlapping export pages by report ID before counting.
+- Keep the page aligned with the evidence, even when the ticket is already marked known.
+
+<RenderStamp {signature} />
