@@ -35,7 +35,13 @@ hint problems separate so each fix can be tracked and verified on its own.
 
 ## What the export shows
 
-<CauseTable ticket={4471} />
+<CauseTable
+  ticket={4471}
+  issueLinks={{
+    parser: 'https://github.com/przemyslawmega-cloud/mega-s01e03-what-it-shows/issues/1',
+    hint: 'https://github.com/przemyslawmega-cloud/mega-s01e03-what-it-shows/issues/2',
+  }}
+/>
 
 Counts above are computed from unique report IDs and the tenant locale/form rules in
 `src/lib/kb/causes.ts`; intake tags are only guesses, not the cause assignment. The five reports

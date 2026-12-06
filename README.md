@@ -18,6 +18,7 @@ src/routes/kb/      the pages (.svx: Markdown with components)
 src/lib/kb/         components and the logic they run
 src/lib/layouts/    the frame every page shares
 src/lib/data/       exports from the ticket system
+rendered/           standalone HTML render of the incident page
 ```
 
 ## Conventions
@@ -26,6 +27,13 @@ src/lib/data/       exports from the ticket system
 - Every page starts with frontmatter: `title`, `owner`, `status`, `reviewed`.
 - A decision is never edited after it is accepted. A new record replaces it.
 - A page you add is signed: its frontmatter carries your `signature` and it ends with `<RenderStamp {signature} />`, so the desk knows who wrote it.
+
+## Rendered page
+
+Open `rendered/4471.html` in a browser to see the incident page with its computed report groups,
+engineering issue links, timeline, and desk signature. `rendered/4471.png` is its full-page capture.
+The export does not include the site's build configuration, so the standalone HTML is a static
+render alongside the `.svx` source.
 
 ## Owners
 
