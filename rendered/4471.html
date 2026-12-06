@@ -51,7 +51,7 @@
         <h1>#4471 · dates land on the wrong day</h1>
         <p class="meta">
           <span>owner <b>support desk</b></span>
-          <span class="status">known</span>
+          <span class="status">closed</span>
           <span>reviewed 2026-12-06</span>
         </p>
       </header>
@@ -61,16 +61,17 @@
           4 October export for #4471 has 427 rows representing 412 unique report IDs; 15 IDs occur twice
           because the ticket export pages overlap.</p>
 
-        <p>The reports do not describe one bug. The shared date parser reads month first, which flips dates
-          for day-first locales. Separately, the booking-v3 form tells people to enter month first even
-          though those tenants' locale uses day first; the form then interprets the entry the other way.
-          These causes need separate engineering tickets and separate fixes.</p>
+        <p>The reports do not describe one bug. The shared date parser read month first, which flipped dates
+          for day-first locales. Separately, the booking-v3 form told people to enter month first even
+          though those tenants' locale uses day first; the form then interpreted the entry the other way.
+          They were tracked separately because they had different causes and different engineering outcomes.</p>
 
         <p>Track the shared parser as <a href="https://github.com/przemyslawmega-cloud/mega-s01e03-what-it-shows/issues/1">issue #1</a>
           and the booking-v3 hint as <a href="https://github.com/przemyslawmega-cloud/mega-s01e03-what-it-shows/issues/2">issue #2</a>.</p>
 
-        <aside class="callout">Ticket #4471 is marked known, but its reports span two causes. Keep the parser and booking-v3
-          hint problems separate so each fix can be tracked and verified on its own.</aside>
+        <aside class="callout">Engineering update · #4471 closed 5 October 2026. The parser was fixed in
+          <code>fix(dates): parse dd/mm for eu locales</code>. The booking-v3 hint will not be fixed because
+          the booking-v3 form was retired.</aside>
 
         <h2>What the export shows</h2>
         <p><strong>412</strong> reports merged into #4471 · <strong>2</strong> causes</p>
@@ -102,7 +103,7 @@
         <ul>
           <li>A large ticket can hide independent causes. Split by the behavior that needs fixing.</li>
           <li>Deduplicate overlapping export pages by report ID before counting.</li>
-          <li>Keep the page aligned with the evidence, even when the ticket is already marked known.</li>
+          <li>Keep the page aligned with the evidence, even after the ticket closes.</li>
         </ul>
 
         <p class="stamp">desk ref <b>DR-S7YG-QZEH</b></p>

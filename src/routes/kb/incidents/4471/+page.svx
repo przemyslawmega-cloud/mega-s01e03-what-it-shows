@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 · dates land on the wrong day'
 owner: support desk
-status: known
+status: closed
 reviewed: 2026-12-06
 signature: przemyslawmega-cloud
 ---
@@ -20,17 +20,18 @@ Since April, people have told us their bookings land on the wrong day: a month f
 4 October export for #4471 has 427 rows representing 412 unique report IDs; 15 IDs occur twice
 because the ticket export pages overlap.
 
-The reports do not describe one bug. The shared date parser reads month first, which flips dates
-for day-first locales. Separately, the booking-v3 form tells people to enter month first even
-though those tenants' locale uses day first; the form then interprets the entry the other way.
-These causes need separate engineering tickets and separate fixes.
+The reports do not describe one bug. The shared date parser read month first, which flipped dates
+for day-first locales. Separately, the booking-v3 form told people to enter month first even
+though those tenants' locale uses day first; the form then interpreted the entry the other way.
+They were tracked separately because they had different causes and different engineering outcomes.
 
 Track the shared parser as [issue #1](https://github.com/przemyslawmega-cloud/mega-s01e03-what-it-shows/issues/1)
 and the booking-v3 hint as [issue #2](https://github.com/przemyslawmega-cloud/mega-s01e03-what-it-shows/issues/2).
 
 <Callout>
-Ticket #4471 is marked known, but its reports span two causes. Keep the parser and booking-v3
-hint problems separate so each fix can be tracked and verified on its own.
+Engineering update · #4471 closed 5 October 2026. The parser was fixed in
+<code>fix(dates): parse dd/mm for eu locales</code>. The booking-v3 hint will not be fixed because
+the booking-v3 form was retired.
 </Callout>
 
 ## What the export shows
@@ -55,6 +56,6 @@ noted as a one-day move remain filed with the parser cause.
 
 - A large ticket can hide independent causes. Split by the behavior that needs fixing.
 - Deduplicate overlapping export pages by report ID before counting.
-- Keep the page aligned with the evidence, even when the ticket is already marked known.
+- Keep the page aligned with the evidence, even after the ticket closes.
 
 <RenderStamp {signature} />
